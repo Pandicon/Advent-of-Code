@@ -1,5 +1,5 @@
 #ifndef TEST_H
-#define TEST_H
+#define TEST_H 1
 
 #include <stdio.h>
 #include <stdlib.h>
