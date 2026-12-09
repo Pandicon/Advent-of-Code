@@ -39,12 +39,41 @@ void vec_push(Vec *v, const void *element)
     v->len += 1;
 }
 
-void *vec_get(Vec *v, size_t index)
+bool vec_remove(Vec *v, size_t index, void *out)
 {
+    if (index >= v->len)
+    {
+        return false;
+    }
+    char *base = (char *)v->data;
+    char *target = base + (index * v->element_size);
+    if (out != NULL)
+    {
+        memcpy(out, target, v->element_size);
+    }
+    size_t elements_after_removed = v->len - index - 1;
+    if (elements_after_removed > 0)
+    {
+        memmove(target, target + v->element_size, elements_after_removed * v->element_size);
+    }
+    v->len -= 1;
+    return true;
+}
+
+void *vec_get(const Vec *v, size_t index)
+{
+    if (index >= v->len)
+    {
+        return NULL;
+    }
     return (char *)v->data + (index * v->element_size);
 }
 
 void vec_free(Vec *v)
 {
     free(v->data);
+    v->data = NULL;
+    v->len = 0;
+    v->capacity = 0;
+    v->element_size = 0;
 }
