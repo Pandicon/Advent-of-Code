@@ -25,6 +25,16 @@ Vec vec_new(size_t element_size)
     return vec_with_capacity(element_size, 0);
 }
 
+Vec vec_clone(const Vec *other)
+{
+    Vec clone = vec_with_capacity(other->element_size, other->len);
+    for (size_t i = 0; i < other->len; i += 1)
+    {
+        vec_push(&clone, vec_get(other, i));
+    }
+    return clone;
+}
+
 void vec_push(Vec *v, const void *element)
 {
     if (v->len == v->capacity)

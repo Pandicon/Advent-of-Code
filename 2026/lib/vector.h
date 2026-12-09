@@ -16,6 +16,7 @@ typedef struct
 
 Vec vec_with_capacity(size_t element_size, size_t capacity);
 Vec vec_new(size_t element_size);
+Vec vec_clone(const Vec *other);
 void vec_push(Vec *v, const void *element);
 bool vec_remove(Vec *v, size_t index, void *out);
 void *vec_get(const Vec *v, size_t index);
