@@ -2,7 +2,6 @@
 #define TEST_H 1
 
 #include <stdio.h>
-#include <stdlib.h>
 
 static int tests_run = 0;
 static int tests_failed = 0;
